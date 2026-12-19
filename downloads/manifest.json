@@ -1,0 +1,26 @@
+{
+  "name": "墨舟 Mozhou",
+  "version": "0.2.0",
+  "generatedAt": "2026-12-19T07:28:28.546Z",
+  "nodeRuntime": "v22.24.0",
+  "downloads": [
+    {
+      "id": "windows",
+      "label": "Windows 本地版",
+      "file": "mozhou-0.2.0-windows-x64.zip",
+      "href": "downloads/mozhou-0.2.0-windows-x64.zip",
+      "size": 36321720,
+      "sha256": "ee8fff9a4077a92393fd6451772baaf5cb1783e26038eac3f9aaaf608681e0c5",
+      "platform": "Windows 10 / 11 x64"
+    },
+    {
+      "id": "source",
+      "label": "源代码包",
+      "file": "mozhou-0.2.0-source.zip",
+      "href": "downloads/mozhou-0.2.0-source.zip",
+      "size": 13155116,
+      "sha256": "2b54182935138c78a2cfb3974e660a2cc9b269c3038a06a82dd32e0d91260d06",
+      "platform": "Node.js 22.13+"
+    }
+  ]
+}
