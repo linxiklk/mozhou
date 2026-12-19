@@ -1,0 +1,60 @@
+{
+  "id": "/",
+  "name": "墨舟 · 多书源阅读与标签社区",
+  "short_name": "墨舟",
+  "description": "聚合主流书源，只读官方公开免费章节；支持云端书架、本地 TXT/EPUB 导入、读者标签投票与阅读榜单。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f5f0e6",
+  "theme_color": "#f5f0e6",
+  "categories": ["books", "entertainment", "reference"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "按标签找书",
+      "short_name": "找书",
+      "description": "挑选读者标签，寻找气味相投的书",
+      "url": "/#/tags",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "排行榜",
+      "short_name": "榜单",
+      "description": "总榜与标签榜",
+      "url": "/#/rankings",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "我的云端书架",
+      "short_name": "书架",
+      "description": "继续上次的阅读",
+      "url": "/#/shelf",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

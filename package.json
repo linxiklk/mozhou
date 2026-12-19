@@ -1,0 +1,24 @@
+{
+  "name": "mozhou",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "墨舟 · 云端互通的多书源小说阅读与标签社区",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "site": "node site-server.mjs",
+    "package:release": "node scripts/build-release.mjs",
+    "test": "node scripts/smoke.mjs",
+    "test:ui": "node tests/ui-smoke.mjs",
+    "test:site": "node tests/site-smoke.mjs",
+    "seed": "node scripts/seed.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "iconv-lite": "^0.7.3"
+  }
+}

@@ -1,0 +1,17 @@
+services:
+  mozhou:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "4399:4399"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 4399
+      MOZHOU_STORAGE: /data
+      # 在公网 HTTPS 反向代理之后部署时改为实际地址，例如 https://reader.example.com
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://127.0.0.1:4399}
+    volumes:
+      - mozhou-data:/data
+
+volumes:
+  mozhou-data:

@@ -1,0 +1,7 @@
+node_modules/
+.npm-cache/
+storage/
+*.log
+__pycache__/
+tests/screenshots/_failure.png
+dist/

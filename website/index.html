@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>墨舟 Mozhou · 多书源阅读与标签社区</title>
+  <meta name="description" content="墨舟把番茄、起点、纵横、晋江的公开信息收进同一个书架：免费章节直读、多端同步、本地导入、读者标签与两类榜单。">
+  <meta name="theme-color" content="#f3ecdf">
+  <meta property="og:title" content="墨舟 Mozhou · 把想读的书，放在同一个地方">
+  <meta property="og:description" content="多书源阅读、云端书架、读者标签、两类榜单。Windows 本地版与源码包现已开放下载。">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/brand/icon-192.png">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site-config.js"></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.6C10.4 5.1 8.2 4.5 4.5 4.5v13.2c3.7 0 5.9.6 7.5 2.1 1.6-1.5 3.8-2.1 7.5-2.1V4.5c-3.7 0-5.9.6-7.5 2.1Zm0 0v13.2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.2 18.2h9.7a3.9 3.9 0 0 0 .7-7.7 6.1 6.1 0 0 0-11.7-1.5 4.7 4.7 0 0 0 1.3 9.2Z"/><path d="M12 12.5v4.5m0 0-2-2m2 2 2-2"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.5 13.5 13 21a2 2 0 0 1-2.8 0L3 13.8V3h10.8l6.7 6.7a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.2"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v4.2a5 5 0 0 1-10 0V4ZM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M12 17v-6m0 0-3 3m3-3 3 3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10.5" rx="2.2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L20 6.8"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="12" rx="2"/><path d="M15.5 8.5V5.8a1.8 1.8 0 0 0-1.8-1.8H5.8A1.8 1.8 0 0 0 4 5.8v8.4a1.8 1.8 0 0 0 1.8 1.8h2.7"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 5l-4 14"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.7 5.6 3.7 9s-1.3 6.4-3.7 9c-2.4-2.6-3.7-5.6-3.7-9S9.6 5.6 12 3Z"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3v-4Z"/></symbol>
+    <symbol id="i-headphone" viewBox="0 0 24 24"><path d="M4 14.5V12a8 8 0 0 1 16 0v2.5"/><rect x="3" y="14" width="4" height="6" rx="1.6"/><rect x="17" y="14" width="4" height="6" rx="1.6"/></symbol>
+    <symbol id="i-short" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="m10.5 9 4.5 3-4.5 3V9Z"/></symbol>
+    <symbol id="i-broadcast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.4-1.27.74-1.56-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></symbol>
+  </svg>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="墨舟首页">
+        <img class="brand-mark" src="assets/brand/favicon.svg" alt="" width="42" height="42">
+        <span class="brand-text">
+          <span class="brand-name">墨舟</span>
+          <span class="brand-sub">MOZHOU READER</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a href="#features">功能</a>
+        <a href="#screens">界面</a>
+        <a href="#reading">阅读</a>
+        <a href="#downloads">下载</a>
+        <a href="#faq">问答</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-web-link" data-site-link="web-app" href="http://127.0.0.1:4399/" target="_blank" rel="noopener">
+          <span class="status-dot" aria-hidden="true"></span>本机网页版
+        </a>
+        <a class="btn btn-primary btn-sm" href="#downloads">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开导航菜单" data-nav-toggle>
+          <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero-wrap" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span>MOZHOU</span> v0.2.0 · 多端同步版</p>
+            <h1 id="hero-title">把想读的书，<br><em>放在同一个地方。</em></h1>
+            <p class="hero-lead">墨舟把番茄、起点、纵横、晋江的公开信息收进同一个书架。能读的免费章节直接打开，其余给你通往官方的那扇门。读什么、怎么排，交还给读者。</p>
+            <div class="hero-actions">
+              <a class="btn btn-cream btn-lg" data-download="windows" href="downloads/mozhou-0.2.0-windows-x64.zip" download>
+                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载 Windows 本地版
+              </a>
+              <a class="btn btn-outline-light btn-lg" href="#screens">
+                <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>先看界面
+              </a>
+            </div>
+            <ul class="hero-meta">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>解压即用，内置 Node 运行时</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>源码包同步开放</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>手机可装为 PWA</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="browser-window hero-window">
+              <div class="browser-bar">
+                <span class="browser-dots"><i></i><i></i><i></i></span>
+                <span class="browser-url">127.0.0.1:4399 · 书城</span>
+                <span class="browser-tag">v0.2</span>
+              </div>
+              <img src="assets/screens/home.webp" alt="" width="1440" height="1000">
+            </div>
+            <div class="float-card float-tag">
+              <span class="float-kicker">读者标签</span>
+              <div class="float-tags"><span>凡人流</span><span>经典</span><span>成长流</span></div>
+            </div>
+            <div class="float-card float-rank">
+              <span class="float-kicker">阅读总榜 · 01</span>
+              <strong>凡人修仙传</strong>
+              <span class="float-sub">6 位读者 · 245 章免费</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="source-strip" aria-label="已接入书源">
+          <span class="source-caption">已接入书源</span>
+          <div class="source-list">
+            <span><i class="src-dot fanqie"></i>番茄小说</span>
+            <span><i class="src-dot qidian"></i>起点中文网</span>
+            <span><i class="src-dot zongheng"></i>纵横中文网</span>
+            <span><i class="src-dot jinjiang"></i>晋江文学城</span>
+          </div>
+          <span class="source-note">只读官方公开免费章节 · 其余资料导流官方</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">THE IDEA · 为什么是墨舟</p>
+            <h2 id="features-title">阅读可以很简单，<br>选择权应该回到读者手里。</h2>
+          </div>
+          <p class="section-lead">不被单一平台困住，也不被黑箱算法牵着走。墨舟把「找书、读书、做标签、看排行」放在一条清楚的线上，每一步都看得见规则。</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <span class="feature-num">01</span>
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>
+            <h3>一个搜索框，四个书源</h3>
+            <p>同时检索番茄、起点、纵横与晋江的公开信息。能读的直接进入阅读器，暂时不能读的，也会清楚标明并带你前往官方平台。</p>
+            <div class="feature-tags"><span>多源聚合</span><span>相关度排序</span></div>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-num">02</span>
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
+            <h3>免费边界，清清楚楚</h3>
+            <p>只收录平台官方公开的免费章节；付费章节由后端直接拦截，不抓取、不绕过。页面上永远写明白：哪些能读，哪些属于官方。</p>
+            <div class="feature-tags"><span>官方免费章节</span><span>付费拦截</span></div>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-num">03</span>
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg></span>
+            <h3>登录一次，进度跟着走</h3>
+            <p>邮箱账号、scrypt 密码哈希、会话 Cookie。书架、阅读进度、阅读偏好和导入的书籍都保存在服务端，换一台设备登录，接着上次读。</p>
+            <div class="feature-tags"><span>云端书架</span><span>进度同步</span></div>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-num">04</span>
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg></span>
+            <h3>把本地书带进来</h3>
+            <p>支持 TXT 与 EPUB，自动识别章节、封面与书名，加入你的私人书架。本地书只有自己能读，不会出现在公开榜单和标签里。</p>
+            <div class="feature-tags"><span>TXT / EPUB</span><span>私人书房</span></div>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-num">05</span>
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg></span>
+            <h3>读者给书打标签</h3>
+            <p>一本书该被怎样形容，由读它的人来写。其他读者可以「同意」「不同意」或取消，同意越多、反对越少，标签排得越靠前。</p>
+            <div class="feature-tags"><span>读者共创</span><span>投票排序</span></div>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-num">06</span>
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg></span>
+            <h3>只有两个榜单</h3>
+            <p>总榜按去重阅读人数排序；标签榜按该标签的同意票排序。没有热搜、没有编辑权重，每一条排序规则都直接写在页面上。</p>
+            <div class="feature-tags"><span>阅读人数总榜</span><span>标签共识榜</span></div>
+          </article>
+        </div>
+
+        <div class="future-banner reveal" id="future">
+          <div class="future-copy">
+            <p class="eyebrow">07 · RESERVED FOR STORIES</p>
+            <h3>故事不止文字，<br>先把下一种讲述的位置留好。</h3>
+            <p>新书预告片、作者访谈、有声书、短视频解说与直播回放——媒体中心的展示位与数据结构已经就绪，后续可接入有授权的内容。</p>
+            <div class="future-pills"><span>预告片</span><span>有声书</span><span>短视频</span><span>直播回放</span></div>
+          </div>
+          <div class="future-slots" aria-label="流媒体预留类型">
+            <div class="future-slot">
+              <svg class="icon" aria-hidden="true"><use href="#i-video"/></svg>
+              <div><b>视频预告</b><small>横屏 / 竖屏短片</small></div>
+              <span class="slot-state">筹备中</span>
+            </div>
+            <div class="future-slot">
+              <svg class="icon" aria-hidden="true"><use href="#i-headphone"/></svg>
+              <div><b>有声与访谈</b><small>音频 / 播客</small></div>
+              <span class="slot-state">筹备中</span>
+            </div>
+            <div class="future-slot">
+              <svg class="icon" aria-hidden="true"><use href="#i-short"/></svg>
+              <div><b>短视频</b><small>竖屏片段</small></div>
+              <span class="slot-state">筹备中</span>
+            </div>
+            <div class="future-slot">
+              <svg class="icon" aria-hidden="true"><use href="#i-broadcast"/></svg>
+              <div><b>直播回放</b><small>作者直播 / 活动</small></div>
+              <span class="slot-state">筹备中</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="screens" aria-labelledby="screens-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">A CLOSER LOOK · 翻开界面</p>
+            <h2 id="screens-title">像一本摊开的书，<br>也像一个好用的工具。</h2>
+          </div>
+          <p class="section-lead">纸白、墨色与一点点朱砂。桌面端和手机端共用同一套信息结构，书架、标签、榜单和阅读器在任何尺寸下都清楚好找。</p>
+        </div>
+
+        <div class="showcase">
+          <figure class="shot shot-wide reveal">
+            <a href="assets/screens/search.webp" target="_blank" rel="noopener" aria-label="查看跨站搜索大图">
+              <img src="assets/screens/search.webp" alt="墨舟跨站搜索页面：搜索凡人修仙传，同时列出起点、晋江等书源的结果" width="1440" height="1000" loading="lazy">
+            </a>
+            <figcaption><span>01 · 找书</span><strong>四种书源，同一个搜索框</strong></figcaption>
+          </figure>
+          <figure class="shot shot-side reveal">
+            <a href="assets/screens/tags.webp" target="_blank" rel="noopener" aria-label="查看标签找书大图">
+              <img src="assets/screens/tags.webp" alt="墨舟按标签找书页面：选择标签并设置同时包含或包含任意一个" width="1440" height="2075" loading="lazy">
+            </a>
+            <figcaption><span>02 · 找书</span><strong>顺着标签，找到下一本书</strong></figcaption>
+          </figure>
+          <figure class="shot shot-third reveal">
+            <a href="assets/screens/rankings.webp" target="_blank" rel="noopener" aria-label="查看总榜大图">
+              <img src="assets/screens/rankings.webp" alt="墨舟阅读总榜页面：按去重阅读人数排序，页面上写明算法规则" width="1440" height="1000" loading="lazy">
+            </a>
+            <figcaption><span>03 · 榜单</span><strong>只有两个榜，规则公开</strong></figcaption>
+          </figure>
+          <figure class="shot shot-third reveal">
+            <a href="assets/screens/book.webp" target="_blank" rel="noopener" aria-label="查看书籍详情大图">
+              <img src="assets/screens/book.webp" alt="墨舟书籍详情页：免费章节统计、加入书架与读者标签投票" width="1440" height="1000" loading="lazy">
+            </a>
+            <figcaption><span>04 · 详情</span><strong>免费边界与读者标签，都写在书上</strong></figcaption>
+          </figure>
+          <figure class="shot shot-third reveal">
+            <a href="assets/screens/shelf.webp" target="_blank" rel="noopener" aria-label="查看云端书架大图">
+              <img src="assets/screens/shelf.webp" alt="墨舟云端书架页面：继续阅读进度、书架藏书与本地导入" width="1440" height="1000" loading="lazy">
+            </a>
+            <figcaption><span>05 · 书架</span><strong>书、进度与偏好，跟着账号走</strong></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="reader-section" id="reading" aria-labelledby="reading-title">
+      <div class="container reading-inner">
+        <div class="reading-copy reveal">
+          <p class="eyebrow">THE READER · 沉浸阅读</p>
+          <h2 id="reading-title">把界面收起来，<br>把故事摊开。</h2>
+          <p>四种底色、五档字号、三种行距、宋体或黑体、三档版心宽度——每一项设置都会跟着账号同步。想换一章时，目录可以搜索，方向键也能翻页。</p>
+          <ul class="check-list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>纸白 / 羊皮 / 护眼 / 夜间，四套阅读主题</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>字号 16–30px，行距、字体与版心均可调</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>目录按卷折叠，支持章节标题筛选</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>读到哪里，云端进度就记到哪里；付费章节会被清楚拦截</li>
+          </ul>
+        </div>
+        <div class="reading-visual reveal" aria-hidden="true">
+          <div class="browser-window reader-window">
+            <div class="browser-bar">
+              <span class="browser-dots"><i></i><i></i><i></i></span>
+              <span class="browser-url">夜间主题 · 第一章 山边小村</span>
+              <span class="browser-tag">阅读器</span>
+            </div>
+            <img src="assets/screens/reader-dark.webp" alt="" width="1440" height="1000" loading="lazy">
+          </div>
+          <div class="phone phone-overlap">
+            <img src="assets/screens/reader-mobile.webp" alt="" width="390" height="844" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section download-section" id="downloads" aria-labelledby="downloads-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">DOWNLOAD · 带一本回去</p>
+            <h2 id="downloads-title">选一个方式，<br>现在就开始读。</h2>
+          </div>
+          <p class="section-lead">Windows 本地版解压双击即可使用，已经内置 Node.js 运行时与一份可登录的演示数据；源码包适合想自己部署到云端的开发者。</p>
+        </div>
+
+        <div class="download-grid">
+          <article class="download-card download-primary reveal">
+            <div class="download-top">
+              <span class="download-icon"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg></span>
+              <span class="download-badge">推荐 · 免安装 Node</span>
+            </div>
+            <h3>Windows 本地版</h3>
+            <p class="download-desc">解压后双击 <code class="inline">start.cmd</code>，浏览器会打开书城。内置 Node.js v22.24.0 运行时与演示数据，支持 64 位 Windows 10 / 11。</p>
+            <div class="download-meta">
+              <span data-size="windows">v0.2.0 · 正在读取文件大小…</span>
+              <span>ZIP · x64</span>
+            </div>
+            <a class="btn btn-primary btn-block btn-lg" data-download="windows" href="downloads/mozhou-0.2.0-windows-x64.zip" download>
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载 Windows 版
+            </a>
+            <details class="hash-details">
+              <summary>查看 SHA-256 校验值</summary>
+              <div class="hash-row">
+                <code data-sha="windows">读取 downloads/SHA256SUMS.txt</code>
+                <button class="copy-btn" type="button" data-copy-sha="windows" aria-label="复制 Windows 包校验值">
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                </button>
+              </div>
+            </details>
+            <ul class="download-points">
+              <li>不需要另外安装 Node.js、数据库或浏览器插件</li>
+              <li>书架、账号与导入内容保存在本机 <code class="inline">storage/</code></li>
+              <li>首次启动已经带好书、读者标签、榜单与演示账号</li>
+            </ul>
+          </article>
+
+          <article class="download-card reveal">
+            <div class="download-top">
+              <span class="download-icon source"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>
+              <span class="download-badge ghost">开发者</span>
+            </div>
+            <h3>源代码包</h3>
+            <p class="download-desc">完整的前后端源码、官网静态页、测试脚本与部署文档。需要 Node.js 22.13 或更高版本，安装依赖并初始化演示数据后即可本地运行。</p>
+            <div class="download-meta">
+              <span data-size="source">v0.2.0 · 正在读取文件大小…</span>
+              <span>ZIP · 源码</span>
+            </div>
+            <a class="btn btn-dark btn-block btn-lg" data-download="source" href="downloads/mozhou-0.2.0-source.zip" download>
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载源码包
+            </a>
+            <details class="hash-details">
+              <summary>查看 SHA-256 校验值</summary>
+              <div class="hash-row">
+                <code data-sha="source">读取 downloads/SHA256SUMS.txt</code>
+                <button class="copy-btn" type="button" data-copy-sha="source" aria-label="复制源码包校验值">
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                </button>
+              </div>
+            </details>
+            <div class="cmd-block" aria-label="源码包快速开始命令">
+              <div class="cmd-head"><span>快速开始</span><span>PowerShell / Terminal</span></div>
+              <pre><code>npm ci
+npm run seed
+npm start</code></pre>
+            </div>
+          </article>
+        </div>
+
+        <div class="alt-downloads">
+          <div class="alt-card reveal">
+            <span class="alt-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+            <div>
+              <h4>手机 / 平板</h4>
+              <p>把网页端部署到公网后，用手机浏览器打开并「添加到主屏幕」即可像 App 一样使用。需要原生壳时，可按源码包里的 <code class="inline">native/README.md</code> 打包 Android / iOS。</p>
+            </div>
+          </div>
+          <div class="alt-card reveal">
+            <span class="alt-icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span>
+            <div>
+              <h4>网页版 &amp; 云端</h4>
+              <p>应用本体是一个 Node 服务，需要自己的云主机或 Docker 环境。现在可以先打开 <a data-site-link="web-app" href="http://127.0.0.1:4399/" target="_blank" rel="noopener">本机演示网页版</a>；公开部署步骤见源码包中的 README。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-layout">
+        <div class="faq-aside reveal">
+          <p class="eyebrow">QUESTIONS · 先说清楚</p>
+          <h2 id="faq-title">你可能想<br>先问的几件事。</h2>
+          <p>关于免费边界、数据去向、手机使用和源码授权，这里都尽量说明白。还有别的疑问，可以在把项目发布到 GitHub 后提 issue。</p>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item" open>
+            <summary>墨舟会抓取或提供付费章节吗？</summary>
+            <div class="faq-answer">
+              <p>不会。番茄与起点书源只申请、校验并展示各平台官方公开的免费章节，付费章节会在后端直接被拒绝，并返回官方阅读入口。纵横与晋江目前只展示公开的书籍资料与官方链接。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>为什么只有番茄和起点能在站内读正文？</summary>
+            <div class="faq-answer">
+              <p>这两个平台的公开页面提供了稳定、可辨认的免费章节结构。纵横与晋江的阅读页需要登录或更复杂的页面交互，因此当前版本只收录公开资料并引导到官方平台，不尝试绕过登录与付费限制。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Windows 本地版需要先安装 Node.js 吗？</summary>
+            <div class="faq-answer">
+              <p>不需要。Windows 本地包已经内置 Node.js v22.24.0 运行时和一份演示数据库，解压后双击 <code class="inline">start.cmd</code> 即可。服务默认只监听 <code class="inline">127.0.0.1:4399</code>，数据保存在包内 <code class="inline">storage/</code> 目录。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>手机上怎么用？真的能跨设备同步吗？</summary>
+            <div class="faq-answer">
+              <p>网页端本身就是响应式 PWA，部署到公网 HTTPS 地址后可以添加到 iPhone 或 Android 的主屏幕。只要手机和电脑访问的是同一套服务端，并登录同一个账号，书架、阅读进度、阅读设置和导入的书都会同步。本机版默认没有对外公开端口。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>怎样把服务公开到互联网上？</summary>
+            <div class="faq-answer">
+              <p>源码包提供了 Dockerfile、docker-compose.yml 和部署说明，可以用支持 Docker 的云主机或托管平台运行；需要把 <code class="inline">PUBLIC_ORIGIN</code> 设为实际的 HTTPS 地址，并持久化 <code class="inline">/data</code> 数据卷。本项目在本地验证了完整功能，但当前没有替你绑定域名或申请云主机。</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>源代码是什么许可证？书源内容有版权吗？</summary>
+            <div class="faq-answer">
+              <p>源代码包已开放下载供查阅与自部署；仓库暂未附带开源许可证，如需公开分发修改版或商用，请先与作者确认授权。书源页面、封面与作品内容的版权归各平台与作者所有，本项目只索引官方公开的免费章节与公开资料。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-block">
+          <a class="footer-brand" href="#top">
+            <img src="assets/brand/favicon.svg" alt="" width="42" height="42">
+            <span><strong>墨舟</strong><span>MOZHOU READER</span></span>
+          </a>
+          <p class="footer-tagline">静水行舟，字里拾光。把找书、读书和评价，放回读者自己手里。</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h5>产品</h5>
+            <a href="#features">功能</a>
+            <a href="#screens">界面</a>
+            <a href="#reading">阅读器</a>
+            <a href="#future">流媒体预留</a>
+          </div>
+          <div class="footer-col">
+            <h5>下载</h5>
+            <a data-download="windows" href="downloads/mozhou-0.2.0-windows-x64.zip" download>Windows 本地版</a>
+            <a data-download="source" href="downloads/mozhou-0.2.0-source.zip" download>源代码包</a>
+            <a href="downloads/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256 校验和</a>
+          </div>
+          <div class="footer-col">
+            <h5>项目</h5>
+            <a data-site-link="web-app" href="http://127.0.0.1:4399/" target="_blank" rel="noopener">本机网页版</a>
+            <a class="repo-link" data-site-link="repo" href="#" hidden target="_blank" rel="noopener">GitHub 仓库</a>
+            <span class="repo-pending" data-repo-pending>GitHub 仓库待授权公开</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> 墨舟 Mozhou · 当前版本 v0.2.0 · 测试版</span>
+        <span>仅收录官方公开的免费章节与公开资料，不提供付费内容，不绕过任何付费限制。</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

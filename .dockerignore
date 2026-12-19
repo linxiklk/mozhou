@@ -1,0 +1,9 @@
+node_modules
+.npm-cache
+storage
+tests
+native
+.git
+.gitignore
+__pycache__
+*.log

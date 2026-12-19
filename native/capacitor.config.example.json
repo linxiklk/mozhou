@@ -1,0 +1,11 @@
+{
+  "appId": "com.mozhou.reader",
+  "appName": "墨舟",
+  "webDir": "public",
+  "server": {
+    "url": "https://reader.example.com",
+    "cleartext": false,
+    "androidScheme": "https"
+  },
+  "backgroundColor": "#f5f0e6"
+}
